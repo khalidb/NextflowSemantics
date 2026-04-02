@@ -1,0 +1,18 @@
+{
+  "workflow": "ChIP-seq representative fragment",
+  "semantic_edges": 43,
+  "observed_edges": 21,
+  "missing_edges": 22,
+  "missing_dependency_ratio": 0.512,
+  "missing_edges_by_component": {
+    "annotate_peaks": 4,
+    "deduplicate_reads": 4,
+    "route_by_qc": 5,
+    "sort_bam": 4,
+    "trim_adapters": 5
+  },
+  "missing_edges_by_component_type": {
+    "branch": 5,
+    "map": 17
+  }
+}

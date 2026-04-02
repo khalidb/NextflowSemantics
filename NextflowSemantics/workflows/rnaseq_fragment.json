@@ -1,0 +1,109 @@
+{
+  "name": "RNA-seq representative fragment",
+  "inputs": {
+    "reads": [
+      "S1_PASS.fastq",
+      "S2_PASS.fastq",
+      "S3_FAIL.fastq",
+      "S4_PASS.fastq",
+      "S5_FAIL.fastq",
+      "S6_PASS.fastq"
+    ],
+    "ref_align": [
+      "hg38_ref_1",
+      "hg38_ref_2",
+      "hg38_ref_3",
+      "hg38_ref_4"
+    ],
+    "ref_quant": [
+      "tx_ref_1",
+      "tx_ref_2",
+      "tx_ref_3",
+      "tx_ref_4"
+    ]
+  },
+  "components": [
+    {
+      "name": "trim_reads",
+      "type": "map",
+      "observable": false,
+      "inputs": ["reads"],
+      "outputs": ["trimmed_reads"],
+      "output_templates": ["{0}|trimmed"]
+    },
+    {
+      "name": "route_by_quality",
+      "type": "branch",
+      "observable": false,
+      "input": "trimmed_reads",
+      "routes": [
+        {"output": "hq_reads", "condition": {"kind": "contains", "text": "PASS"}}
+      ],
+      "default_output": "lq_reads"
+    },
+    {
+      "name": "normalize_hq",
+      "type": "map",
+      "observable": false,
+      "inputs": ["hq_reads"],
+      "outputs": ["normalized_hq"],
+      "output_templates": ["{0}|normalized"]
+    },
+    {
+      "name": "fastqc_lowq",
+      "type": "process",
+      "observable": true,
+      "inputs": ["lq_reads"],
+      "outputs": ["lowq_qc"],
+      "output_templates": ["{0}|fastqc"]
+    },
+    {
+      "name": "align_hq",
+      "type": "process",
+      "observable": true,
+      "inputs": ["normalized_hq", "ref_align"],
+      "outputs": ["bam_hq"],
+      "output_templates": ["ALIGN({0},{1})"]
+    },
+    {
+      "name": "pseudoalign_hq",
+      "type": "process",
+      "observable": true,
+      "inputs": ["normalized_hq", "ref_quant"],
+      "outputs": ["quant_hq"],
+      "output_templates": ["QUANT({0},{1})"]
+    },
+    {
+      "name": "index_bam",
+      "type": "map",
+      "observable": false,
+      "inputs": ["bam_hq"],
+      "outputs": ["bam_hq_indexed"],
+      "output_templates": ["{0}|indexed"]
+    },
+    {
+      "name": "publish_bam",
+      "type": "process",
+      "observable": true,
+      "inputs": ["bam_hq_indexed"],
+      "outputs": ["published_bam"],
+      "output_templates": ["{0}|published"]
+    },
+    {
+      "name": "collect_quant",
+      "type": "map",
+      "observable": false,
+      "inputs": ["quant_hq"],
+      "outputs": ["quant_ready"],
+      "output_templates": ["{0}|ready"]
+    },
+    {
+      "name": "publish_quant",
+      "type": "process",
+      "observable": true,
+      "inputs": ["quant_ready"],
+      "outputs": ["published_quant"],
+      "output_templates": ["{0}|published"]
+    }
+  ]
+}

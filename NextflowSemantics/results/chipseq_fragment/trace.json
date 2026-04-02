@@ -1,0 +1,709 @@
+[
+  {
+    "step": 1,
+    "component": "trim_adapters",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d1",
+        "value": "C1_PASS.fastq"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d14",
+        "value": "C1_PASS.fastq|trimmed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 2,
+    "component": "route_by_qc",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d14",
+        "value": "C1_PASS.fastq|trimmed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d15",
+        "value": "C1_PASS.fastq|trimmed"
+      }
+    ],
+    "details": {
+      "selected_output": "passed_reads"
+    }
+  },
+  {
+    "step": 3,
+    "component": "deduplicate_reads",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d15",
+        "value": "C1_PASS.fastq|trimmed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d16",
+        "value": "C1_PASS.fastq|trimmed|dedup"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 4,
+    "component": "align_reads",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d16",
+        "value": "C1_PASS.fastq|trimmed|dedup"
+      },
+      {
+        "id": "d6",
+        "value": "mm10_idx_1"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d17",
+        "value": "ALIGN(C1_PASS.fastq|trimmed|dedup,mm10_idx_1)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 5,
+    "component": "sort_bam",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d17",
+        "value": "ALIGN(C1_PASS.fastq|trimmed|dedup,mm10_idx_1)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d18",
+        "value": "ALIGN(C1_PASS.fastq|trimmed|dedup,mm10_idx_1)|sorted"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 6,
+    "component": "call_peaks",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d18",
+        "value": "ALIGN(C1_PASS.fastq|trimmed|dedup,mm10_idx_1)|sorted"
+      },
+      {
+        "id": "d10",
+        "value": "peak_ref_1"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d19",
+        "value": "PEAKS(ALIGN(C1_PASS.fastq|trimmed|dedup,mm10_idx_1)|sorted,peak_ref_1)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 7,
+    "component": "annotate_peaks",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d19",
+        "value": "PEAKS(ALIGN(C1_PASS.fastq|trimmed|dedup,mm10_idx_1)|sorted,peak_ref_1)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d20",
+        "value": "PEAKS(ALIGN(C1_PASS.fastq|trimmed|dedup,mm10_idx_1)|sorted,peak_ref_1)|annotated"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 8,
+    "component": "publish_peaks",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d20",
+        "value": "PEAKS(ALIGN(C1_PASS.fastq|trimmed|dedup,mm10_idx_1)|sorted,peak_ref_1)|annotated"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d21",
+        "value": "PEAKS(ALIGN(C1_PASS.fastq|trimmed|dedup,mm10_idx_1)|sorted,peak_ref_1)|annotated|published"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 9,
+    "component": "trim_adapters",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d2",
+        "value": "C2_PASS.fastq"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d22",
+        "value": "C2_PASS.fastq|trimmed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 10,
+    "component": "route_by_qc",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d22",
+        "value": "C2_PASS.fastq|trimmed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d23",
+        "value": "C2_PASS.fastq|trimmed"
+      }
+    ],
+    "details": {
+      "selected_output": "passed_reads"
+    }
+  },
+  {
+    "step": 11,
+    "component": "deduplicate_reads",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d23",
+        "value": "C2_PASS.fastq|trimmed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d24",
+        "value": "C2_PASS.fastq|trimmed|dedup"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 12,
+    "component": "align_reads",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d24",
+        "value": "C2_PASS.fastq|trimmed|dedup"
+      },
+      {
+        "id": "d7",
+        "value": "mm10_idx_2"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d25",
+        "value": "ALIGN(C2_PASS.fastq|trimmed|dedup,mm10_idx_2)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 13,
+    "component": "sort_bam",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d25",
+        "value": "ALIGN(C2_PASS.fastq|trimmed|dedup,mm10_idx_2)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d26",
+        "value": "ALIGN(C2_PASS.fastq|trimmed|dedup,mm10_idx_2)|sorted"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 14,
+    "component": "call_peaks",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d26",
+        "value": "ALIGN(C2_PASS.fastq|trimmed|dedup,mm10_idx_2)|sorted"
+      },
+      {
+        "id": "d11",
+        "value": "peak_ref_2"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d27",
+        "value": "PEAKS(ALIGN(C2_PASS.fastq|trimmed|dedup,mm10_idx_2)|sorted,peak_ref_2)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 15,
+    "component": "annotate_peaks",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d27",
+        "value": "PEAKS(ALIGN(C2_PASS.fastq|trimmed|dedup,mm10_idx_2)|sorted,peak_ref_2)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d28",
+        "value": "PEAKS(ALIGN(C2_PASS.fastq|trimmed|dedup,mm10_idx_2)|sorted,peak_ref_2)|annotated"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 16,
+    "component": "publish_peaks",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d28",
+        "value": "PEAKS(ALIGN(C2_PASS.fastq|trimmed|dedup,mm10_idx_2)|sorted,peak_ref_2)|annotated"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d29",
+        "value": "PEAKS(ALIGN(C2_PASS.fastq|trimmed|dedup,mm10_idx_2)|sorted,peak_ref_2)|annotated|published"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 17,
+    "component": "trim_adapters",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d3",
+        "value": "C3_FAIL.fastq"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d30",
+        "value": "C3_FAIL.fastq|trimmed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 18,
+    "component": "route_by_qc",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d30",
+        "value": "C3_FAIL.fastq|trimmed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d31",
+        "value": "C3_FAIL.fastq|trimmed"
+      }
+    ],
+    "details": {
+      "selected_output": "failed_reads"
+    }
+  },
+  {
+    "step": 19,
+    "component": "archive_failed_qc",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d31",
+        "value": "C3_FAIL.fastq|trimmed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d32",
+        "value": "C3_FAIL.fastq|trimmed|archived"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 20,
+    "component": "trim_adapters",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d4",
+        "value": "C4_PASS.fastq"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d33",
+        "value": "C4_PASS.fastq|trimmed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 21,
+    "component": "route_by_qc",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d33",
+        "value": "C4_PASS.fastq|trimmed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d34",
+        "value": "C4_PASS.fastq|trimmed"
+      }
+    ],
+    "details": {
+      "selected_output": "passed_reads"
+    }
+  },
+  {
+    "step": 22,
+    "component": "deduplicate_reads",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d34",
+        "value": "C4_PASS.fastq|trimmed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d35",
+        "value": "C4_PASS.fastq|trimmed|dedup"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 23,
+    "component": "align_reads",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d35",
+        "value": "C4_PASS.fastq|trimmed|dedup"
+      },
+      {
+        "id": "d8",
+        "value": "mm10_idx_3"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d36",
+        "value": "ALIGN(C4_PASS.fastq|trimmed|dedup,mm10_idx_3)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 24,
+    "component": "sort_bam",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d36",
+        "value": "ALIGN(C4_PASS.fastq|trimmed|dedup,mm10_idx_3)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d37",
+        "value": "ALIGN(C4_PASS.fastq|trimmed|dedup,mm10_idx_3)|sorted"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 25,
+    "component": "call_peaks",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d37",
+        "value": "ALIGN(C4_PASS.fastq|trimmed|dedup,mm10_idx_3)|sorted"
+      },
+      {
+        "id": "d12",
+        "value": "peak_ref_3"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d38",
+        "value": "PEAKS(ALIGN(C4_PASS.fastq|trimmed|dedup,mm10_idx_3)|sorted,peak_ref_3)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 26,
+    "component": "annotate_peaks",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d38",
+        "value": "PEAKS(ALIGN(C4_PASS.fastq|trimmed|dedup,mm10_idx_3)|sorted,peak_ref_3)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d39",
+        "value": "PEAKS(ALIGN(C4_PASS.fastq|trimmed|dedup,mm10_idx_3)|sorted,peak_ref_3)|annotated"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 27,
+    "component": "publish_peaks",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d39",
+        "value": "PEAKS(ALIGN(C4_PASS.fastq|trimmed|dedup,mm10_idx_3)|sorted,peak_ref_3)|annotated"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d40",
+        "value": "PEAKS(ALIGN(C4_PASS.fastq|trimmed|dedup,mm10_idx_3)|sorted,peak_ref_3)|annotated|published"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 28,
+    "component": "trim_adapters",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d5",
+        "value": "C5_PASS.fastq"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d41",
+        "value": "C5_PASS.fastq|trimmed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 29,
+    "component": "route_by_qc",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d41",
+        "value": "C5_PASS.fastq|trimmed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d42",
+        "value": "C5_PASS.fastq|trimmed"
+      }
+    ],
+    "details": {
+      "selected_output": "passed_reads"
+    }
+  },
+  {
+    "step": 30,
+    "component": "deduplicate_reads",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d42",
+        "value": "C5_PASS.fastq|trimmed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d43",
+        "value": "C5_PASS.fastq|trimmed|dedup"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 31,
+    "component": "align_reads",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d43",
+        "value": "C5_PASS.fastq|trimmed|dedup"
+      },
+      {
+        "id": "d9",
+        "value": "mm10_idx_4"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d44",
+        "value": "ALIGN(C5_PASS.fastq|trimmed|dedup,mm10_idx_4)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 32,
+    "component": "sort_bam",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d44",
+        "value": "ALIGN(C5_PASS.fastq|trimmed|dedup,mm10_idx_4)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d45",
+        "value": "ALIGN(C5_PASS.fastq|trimmed|dedup,mm10_idx_4)|sorted"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 33,
+    "component": "call_peaks",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d45",
+        "value": "ALIGN(C5_PASS.fastq|trimmed|dedup,mm10_idx_4)|sorted"
+      },
+      {
+        "id": "d13",
+        "value": "peak_ref_4"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d46",
+        "value": "PEAKS(ALIGN(C5_PASS.fastq|trimmed|dedup,mm10_idx_4)|sorted,peak_ref_4)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 34,
+    "component": "annotate_peaks",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d46",
+        "value": "PEAKS(ALIGN(C5_PASS.fastq|trimmed|dedup,mm10_idx_4)|sorted,peak_ref_4)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d47",
+        "value": "PEAKS(ALIGN(C5_PASS.fastq|trimmed|dedup,mm10_idx_4)|sorted,peak_ref_4)|annotated"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 35,
+    "component": "publish_peaks",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d47",
+        "value": "PEAKS(ALIGN(C5_PASS.fastq|trimmed|dedup,mm10_idx_4)|sorted,peak_ref_4)|annotated"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d48",
+        "value": "PEAKS(ALIGN(C5_PASS.fastq|trimmed|dedup,mm10_idx_4)|sorted,peak_ref_4)|annotated|published"
+      }
+    ],
+    "details": {}
+  }
+]

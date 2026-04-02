@@ -1,0 +1,844 @@
+[
+  {
+    "step": 1,
+    "component": "trim_reads",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d1",
+        "value": "S1_PASS.fastq"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d15",
+        "value": "S1_PASS.fastq|trimmed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 2,
+    "component": "route_by_quality",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d15",
+        "value": "S1_PASS.fastq|trimmed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d16",
+        "value": "S1_PASS.fastq|trimmed"
+      }
+    ],
+    "details": {
+      "selected_output": "hq_reads"
+    }
+  },
+  {
+    "step": 3,
+    "component": "normalize_hq",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d16",
+        "value": "S1_PASS.fastq|trimmed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d17",
+        "value": "S1_PASS.fastq|trimmed|normalized"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 4,
+    "component": "align_hq",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d17",
+        "value": "S1_PASS.fastq|trimmed|normalized"
+      },
+      {
+        "id": "d7",
+        "value": "hg38_ref_1"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d18",
+        "value": "ALIGN(S1_PASS.fastq|trimmed|normalized,hg38_ref_1)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 5,
+    "component": "pseudoalign_hq",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d17",
+        "value": "S1_PASS.fastq|trimmed|normalized"
+      },
+      {
+        "id": "d11",
+        "value": "tx_ref_1"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d19",
+        "value": "QUANT(S1_PASS.fastq|trimmed|normalized,tx_ref_1)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 6,
+    "component": "index_bam",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d18",
+        "value": "ALIGN(S1_PASS.fastq|trimmed|normalized,hg38_ref_1)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d20",
+        "value": "ALIGN(S1_PASS.fastq|trimmed|normalized,hg38_ref_1)|indexed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 7,
+    "component": "publish_bam",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d20",
+        "value": "ALIGN(S1_PASS.fastq|trimmed|normalized,hg38_ref_1)|indexed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d21",
+        "value": "ALIGN(S1_PASS.fastq|trimmed|normalized,hg38_ref_1)|indexed|published"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 8,
+    "component": "collect_quant",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d19",
+        "value": "QUANT(S1_PASS.fastq|trimmed|normalized,tx_ref_1)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d22",
+        "value": "QUANT(S1_PASS.fastq|trimmed|normalized,tx_ref_1)|ready"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 9,
+    "component": "publish_quant",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d22",
+        "value": "QUANT(S1_PASS.fastq|trimmed|normalized,tx_ref_1)|ready"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d23",
+        "value": "QUANT(S1_PASS.fastq|trimmed|normalized,tx_ref_1)|ready|published"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 10,
+    "component": "trim_reads",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d2",
+        "value": "S2_PASS.fastq"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d24",
+        "value": "S2_PASS.fastq|trimmed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 11,
+    "component": "route_by_quality",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d24",
+        "value": "S2_PASS.fastq|trimmed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d25",
+        "value": "S2_PASS.fastq|trimmed"
+      }
+    ],
+    "details": {
+      "selected_output": "hq_reads"
+    }
+  },
+  {
+    "step": 12,
+    "component": "normalize_hq",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d25",
+        "value": "S2_PASS.fastq|trimmed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d26",
+        "value": "S2_PASS.fastq|trimmed|normalized"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 13,
+    "component": "align_hq",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d26",
+        "value": "S2_PASS.fastq|trimmed|normalized"
+      },
+      {
+        "id": "d8",
+        "value": "hg38_ref_2"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d27",
+        "value": "ALIGN(S2_PASS.fastq|trimmed|normalized,hg38_ref_2)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 14,
+    "component": "pseudoalign_hq",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d26",
+        "value": "S2_PASS.fastq|trimmed|normalized"
+      },
+      {
+        "id": "d12",
+        "value": "tx_ref_2"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d28",
+        "value": "QUANT(S2_PASS.fastq|trimmed|normalized,tx_ref_2)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 15,
+    "component": "index_bam",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d27",
+        "value": "ALIGN(S2_PASS.fastq|trimmed|normalized,hg38_ref_2)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d29",
+        "value": "ALIGN(S2_PASS.fastq|trimmed|normalized,hg38_ref_2)|indexed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 16,
+    "component": "publish_bam",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d29",
+        "value": "ALIGN(S2_PASS.fastq|trimmed|normalized,hg38_ref_2)|indexed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d30",
+        "value": "ALIGN(S2_PASS.fastq|trimmed|normalized,hg38_ref_2)|indexed|published"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 17,
+    "component": "collect_quant",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d28",
+        "value": "QUANT(S2_PASS.fastq|trimmed|normalized,tx_ref_2)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d31",
+        "value": "QUANT(S2_PASS.fastq|trimmed|normalized,tx_ref_2)|ready"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 18,
+    "component": "publish_quant",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d31",
+        "value": "QUANT(S2_PASS.fastq|trimmed|normalized,tx_ref_2)|ready"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d32",
+        "value": "QUANT(S2_PASS.fastq|trimmed|normalized,tx_ref_2)|ready|published"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 19,
+    "component": "trim_reads",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d3",
+        "value": "S3_FAIL.fastq"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d33",
+        "value": "S3_FAIL.fastq|trimmed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 20,
+    "component": "route_by_quality",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d33",
+        "value": "S3_FAIL.fastq|trimmed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d34",
+        "value": "S3_FAIL.fastq|trimmed"
+      }
+    ],
+    "details": {
+      "selected_output": "lq_reads"
+    }
+  },
+  {
+    "step": 21,
+    "component": "fastqc_lowq",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d34",
+        "value": "S3_FAIL.fastq|trimmed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d35",
+        "value": "S3_FAIL.fastq|trimmed|fastqc"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 22,
+    "component": "trim_reads",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d4",
+        "value": "S4_PASS.fastq"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d36",
+        "value": "S4_PASS.fastq|trimmed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 23,
+    "component": "route_by_quality",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d36",
+        "value": "S4_PASS.fastq|trimmed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d37",
+        "value": "S4_PASS.fastq|trimmed"
+      }
+    ],
+    "details": {
+      "selected_output": "hq_reads"
+    }
+  },
+  {
+    "step": 24,
+    "component": "normalize_hq",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d37",
+        "value": "S4_PASS.fastq|trimmed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d38",
+        "value": "S4_PASS.fastq|trimmed|normalized"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 25,
+    "component": "align_hq",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d38",
+        "value": "S4_PASS.fastq|trimmed|normalized"
+      },
+      {
+        "id": "d9",
+        "value": "hg38_ref_3"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d39",
+        "value": "ALIGN(S4_PASS.fastq|trimmed|normalized,hg38_ref_3)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 26,
+    "component": "pseudoalign_hq",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d38",
+        "value": "S4_PASS.fastq|trimmed|normalized"
+      },
+      {
+        "id": "d13",
+        "value": "tx_ref_3"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d40",
+        "value": "QUANT(S4_PASS.fastq|trimmed|normalized,tx_ref_3)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 27,
+    "component": "index_bam",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d39",
+        "value": "ALIGN(S4_PASS.fastq|trimmed|normalized,hg38_ref_3)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d41",
+        "value": "ALIGN(S4_PASS.fastq|trimmed|normalized,hg38_ref_3)|indexed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 28,
+    "component": "publish_bam",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d41",
+        "value": "ALIGN(S4_PASS.fastq|trimmed|normalized,hg38_ref_3)|indexed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d42",
+        "value": "ALIGN(S4_PASS.fastq|trimmed|normalized,hg38_ref_3)|indexed|published"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 29,
+    "component": "collect_quant",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d40",
+        "value": "QUANT(S4_PASS.fastq|trimmed|normalized,tx_ref_3)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d43",
+        "value": "QUANT(S4_PASS.fastq|trimmed|normalized,tx_ref_3)|ready"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 30,
+    "component": "publish_quant",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d43",
+        "value": "QUANT(S4_PASS.fastq|trimmed|normalized,tx_ref_3)|ready"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d44",
+        "value": "QUANT(S4_PASS.fastq|trimmed|normalized,tx_ref_3)|ready|published"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 31,
+    "component": "trim_reads",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d5",
+        "value": "S5_FAIL.fastq"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d45",
+        "value": "S5_FAIL.fastq|trimmed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 32,
+    "component": "route_by_quality",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d45",
+        "value": "S5_FAIL.fastq|trimmed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d46",
+        "value": "S5_FAIL.fastq|trimmed"
+      }
+    ],
+    "details": {
+      "selected_output": "lq_reads"
+    }
+  },
+  {
+    "step": 33,
+    "component": "fastqc_lowq",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d46",
+        "value": "S5_FAIL.fastq|trimmed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d47",
+        "value": "S5_FAIL.fastq|trimmed|fastqc"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 34,
+    "component": "trim_reads",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d6",
+        "value": "S6_PASS.fastq"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d48",
+        "value": "S6_PASS.fastq|trimmed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 35,
+    "component": "route_by_quality",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d48",
+        "value": "S6_PASS.fastq|trimmed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d49",
+        "value": "S6_PASS.fastq|trimmed"
+      }
+    ],
+    "details": {
+      "selected_output": "hq_reads"
+    }
+  },
+  {
+    "step": 36,
+    "component": "normalize_hq",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d49",
+        "value": "S6_PASS.fastq|trimmed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d50",
+        "value": "S6_PASS.fastq|trimmed|normalized"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 37,
+    "component": "align_hq",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d50",
+        "value": "S6_PASS.fastq|trimmed|normalized"
+      },
+      {
+        "id": "d10",
+        "value": "hg38_ref_4"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d51",
+        "value": "ALIGN(S6_PASS.fastq|trimmed|normalized,hg38_ref_4)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 38,
+    "component": "pseudoalign_hq",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d50",
+        "value": "S6_PASS.fastq|trimmed|normalized"
+      },
+      {
+        "id": "d14",
+        "value": "tx_ref_4"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d52",
+        "value": "QUANT(S6_PASS.fastq|trimmed|normalized,tx_ref_4)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 39,
+    "component": "index_bam",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d51",
+        "value": "ALIGN(S6_PASS.fastq|trimmed|normalized,hg38_ref_4)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d53",
+        "value": "ALIGN(S6_PASS.fastq|trimmed|normalized,hg38_ref_4)|indexed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 40,
+    "component": "publish_bam",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d53",
+        "value": "ALIGN(S6_PASS.fastq|trimmed|normalized,hg38_ref_4)|indexed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d54",
+        "value": "ALIGN(S6_PASS.fastq|trimmed|normalized,hg38_ref_4)|indexed|published"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 41,
+    "component": "collect_quant",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d52",
+        "value": "QUANT(S6_PASS.fastq|trimmed|normalized,tx_ref_4)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d55",
+        "value": "QUANT(S6_PASS.fastq|trimmed|normalized,tx_ref_4)|ready"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 42,
+    "component": "publish_quant",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d55",
+        "value": "QUANT(S6_PASS.fastq|trimmed|normalized,tx_ref_4)|ready"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d56",
+        "value": "QUANT(S6_PASS.fastq|trimmed|normalized,tx_ref_4)|ready|published"
+      }
+    ],
+    "details": {}
+  }
+]

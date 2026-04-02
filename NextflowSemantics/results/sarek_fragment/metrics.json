@@ -1,0 +1,22 @@
+{
+  "workflow": "Sarek representative fragment",
+  "semantic_edges": 78,
+  "observed_edges": 38,
+  "missing_edges": 40,
+  "missing_dependency_ratio": 0.513,
+  "missing_edges_by_component": {
+    "index_germline_bam": 3,
+    "index_somatic_bam": 3,
+    "normalize_germline": 3,
+    "normalize_somatic": 3,
+    "preprocess_reads": 8,
+    "publish_germline": 3,
+    "publish_somatic": 3,
+    "qc_route": 8,
+    "type_route": 6
+  },
+  "missing_edges_by_component_type": {
+    "branch": 14,
+    "map": 26
+  }
+}

@@ -1,0 +1,1242 @@
+[
+  {
+    "step": 1,
+    "component": "preprocess_reads",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d1",
+        "value": "T1_GERMLINE_PASS.fastq"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d27",
+        "value": "T1_GERMLINE_PASS.fastq|preprocessed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 2,
+    "component": "qc_route",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d27",
+        "value": "T1_GERMLINE_PASS.fastq|preprocessed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d28",
+        "value": "T1_GERMLINE_PASS.fastq|preprocessed"
+      }
+    ],
+    "details": {
+      "selected_output": "passed_reads"
+    }
+  },
+  {
+    "step": 3,
+    "component": "type_route",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d28",
+        "value": "T1_GERMLINE_PASS.fastq|preprocessed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d29",
+        "value": "T1_GERMLINE_PASS.fastq|preprocessed"
+      }
+    ],
+    "details": {
+      "selected_output": "germline_reads"
+    }
+  },
+  {
+    "step": 4,
+    "component": "normalize_germline",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d29",
+        "value": "T1_GERMLINE_PASS.fastq|preprocessed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d30",
+        "value": "T1_GERMLINE_PASS.fastq|preprocessed|norm"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 5,
+    "component": "align_germline",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d30",
+        "value": "T1_GERMLINE_PASS.fastq|preprocessed|norm"
+      },
+      {
+        "id": "d9",
+        "value": "grch38_align_1"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d31",
+        "value": "ALIGN(T1_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_1)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 6,
+    "component": "index_germline_bam",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d31",
+        "value": "ALIGN(T1_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_1)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d32",
+        "value": "ALIGN(T1_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_1)|indexed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 7,
+    "component": "call_germline_variants",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d32",
+        "value": "ALIGN(T1_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_1)|indexed"
+      },
+      {
+        "id": "d15",
+        "value": "grch38_var_1"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d33",
+        "value": "GERMVAR(ALIGN(T1_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_1)|indexed,grch38_var_1)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 8,
+    "component": "annotate_germline",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d33",
+        "value": "GERMVAR(ALIGN(T1_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_1)|indexed,grch38_var_1)"
+      },
+      {
+        "id": "d21",
+        "value": "vep_ref_1"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d34",
+        "value": "ANNOT(GERMVAR(ALIGN(T1_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_1)|indexed,grch38_var_1),vep_ref_1)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 9,
+    "component": "publish_germline",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d34",
+        "value": "ANNOT(GERMVAR(ALIGN(T1_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_1)|indexed,grch38_var_1),vep_ref_1)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d35",
+        "value": "ANNOT(GERMVAR(ALIGN(T1_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_1)|indexed,grch38_var_1),vep_ref_1)|published"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 10,
+    "component": "preprocess_reads",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d2",
+        "value": "T2_SOMATIC_PASS.fastq"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d36",
+        "value": "T2_SOMATIC_PASS.fastq|preprocessed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 11,
+    "component": "qc_route",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d36",
+        "value": "T2_SOMATIC_PASS.fastq|preprocessed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d37",
+        "value": "T2_SOMATIC_PASS.fastq|preprocessed"
+      }
+    ],
+    "details": {
+      "selected_output": "passed_reads"
+    }
+  },
+  {
+    "step": 12,
+    "component": "type_route",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d37",
+        "value": "T2_SOMATIC_PASS.fastq|preprocessed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d38",
+        "value": "T2_SOMATIC_PASS.fastq|preprocessed"
+      }
+    ],
+    "details": {
+      "selected_output": "somatic_reads"
+    }
+  },
+  {
+    "step": 13,
+    "component": "normalize_somatic",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d38",
+        "value": "T2_SOMATIC_PASS.fastq|preprocessed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d39",
+        "value": "T2_SOMATIC_PASS.fastq|preprocessed|norm"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 14,
+    "component": "align_somatic",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d39",
+        "value": "T2_SOMATIC_PASS.fastq|preprocessed|norm"
+      },
+      {
+        "id": "d9",
+        "value": "grch38_align_1"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d40",
+        "value": "ALIGN(T2_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_1)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 15,
+    "component": "index_somatic_bam",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d40",
+        "value": "ALIGN(T2_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_1)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d41",
+        "value": "ALIGN(T2_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_1)|indexed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 16,
+    "component": "call_somatic_variants",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d41",
+        "value": "ALIGN(T2_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_1)|indexed"
+      },
+      {
+        "id": "d15",
+        "value": "grch38_var_1"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d42",
+        "value": "SOMVAR(ALIGN(T2_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_1)|indexed,grch38_var_1)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 17,
+    "component": "annotate_somatic",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d42",
+        "value": "SOMVAR(ALIGN(T2_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_1)|indexed,grch38_var_1)"
+      },
+      {
+        "id": "d21",
+        "value": "vep_ref_1"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d43",
+        "value": "ANNOT(SOMVAR(ALIGN(T2_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_1)|indexed,grch38_var_1),vep_ref_1)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 18,
+    "component": "publish_somatic",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d43",
+        "value": "ANNOT(SOMVAR(ALIGN(T2_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_1)|indexed,grch38_var_1),vep_ref_1)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d44",
+        "value": "ANNOT(SOMVAR(ALIGN(T2_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_1)|indexed,grch38_var_1),vep_ref_1)|published"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 19,
+    "component": "preprocess_reads",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d3",
+        "value": "T3_GERMLINE_FAIL.fastq"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d45",
+        "value": "T3_GERMLINE_FAIL.fastq|preprocessed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 20,
+    "component": "qc_route",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d45",
+        "value": "T3_GERMLINE_FAIL.fastq|preprocessed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d46",
+        "value": "T3_GERMLINE_FAIL.fastq|preprocessed"
+      }
+    ],
+    "details": {
+      "selected_output": "failed_reads"
+    }
+  },
+  {
+    "step": 21,
+    "component": "archive_failed_reads",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d46",
+        "value": "T3_GERMLINE_FAIL.fastq|preprocessed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d47",
+        "value": "T3_GERMLINE_FAIL.fastq|preprocessed|archived"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 22,
+    "component": "preprocess_reads",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d4",
+        "value": "T4_SOMATIC_PASS.fastq"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d48",
+        "value": "T4_SOMATIC_PASS.fastq|preprocessed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 23,
+    "component": "qc_route",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d48",
+        "value": "T4_SOMATIC_PASS.fastq|preprocessed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d49",
+        "value": "T4_SOMATIC_PASS.fastq|preprocessed"
+      }
+    ],
+    "details": {
+      "selected_output": "passed_reads"
+    }
+  },
+  {
+    "step": 24,
+    "component": "type_route",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d49",
+        "value": "T4_SOMATIC_PASS.fastq|preprocessed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d50",
+        "value": "T4_SOMATIC_PASS.fastq|preprocessed"
+      }
+    ],
+    "details": {
+      "selected_output": "somatic_reads"
+    }
+  },
+  {
+    "step": 25,
+    "component": "normalize_somatic",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d50",
+        "value": "T4_SOMATIC_PASS.fastq|preprocessed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d51",
+        "value": "T4_SOMATIC_PASS.fastq|preprocessed|norm"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 26,
+    "component": "align_somatic",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d51",
+        "value": "T4_SOMATIC_PASS.fastq|preprocessed|norm"
+      },
+      {
+        "id": "d10",
+        "value": "grch38_align_2"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d52",
+        "value": "ALIGN(T4_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_2)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 27,
+    "component": "index_somatic_bam",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d52",
+        "value": "ALIGN(T4_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_2)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d53",
+        "value": "ALIGN(T4_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_2)|indexed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 28,
+    "component": "call_somatic_variants",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d53",
+        "value": "ALIGN(T4_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_2)|indexed"
+      },
+      {
+        "id": "d16",
+        "value": "grch38_var_2"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d54",
+        "value": "SOMVAR(ALIGN(T4_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_2)|indexed,grch38_var_2)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 29,
+    "component": "annotate_somatic",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d54",
+        "value": "SOMVAR(ALIGN(T4_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_2)|indexed,grch38_var_2)"
+      },
+      {
+        "id": "d22",
+        "value": "vep_ref_2"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d55",
+        "value": "ANNOT(SOMVAR(ALIGN(T4_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_2)|indexed,grch38_var_2),vep_ref_2)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 30,
+    "component": "publish_somatic",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d55",
+        "value": "ANNOT(SOMVAR(ALIGN(T4_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_2)|indexed,grch38_var_2),vep_ref_2)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d56",
+        "value": "ANNOT(SOMVAR(ALIGN(T4_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_2)|indexed,grch38_var_2),vep_ref_2)|published"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 31,
+    "component": "preprocess_reads",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d5",
+        "value": "T5_GERMLINE_PASS.fastq"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d57",
+        "value": "T5_GERMLINE_PASS.fastq|preprocessed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 32,
+    "component": "qc_route",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d57",
+        "value": "T5_GERMLINE_PASS.fastq|preprocessed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d58",
+        "value": "T5_GERMLINE_PASS.fastq|preprocessed"
+      }
+    ],
+    "details": {
+      "selected_output": "passed_reads"
+    }
+  },
+  {
+    "step": 33,
+    "component": "type_route",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d58",
+        "value": "T5_GERMLINE_PASS.fastq|preprocessed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d59",
+        "value": "T5_GERMLINE_PASS.fastq|preprocessed"
+      }
+    ],
+    "details": {
+      "selected_output": "germline_reads"
+    }
+  },
+  {
+    "step": 34,
+    "component": "normalize_germline",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d59",
+        "value": "T5_GERMLINE_PASS.fastq|preprocessed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d60",
+        "value": "T5_GERMLINE_PASS.fastq|preprocessed|norm"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 35,
+    "component": "align_germline",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d60",
+        "value": "T5_GERMLINE_PASS.fastq|preprocessed|norm"
+      },
+      {
+        "id": "d10",
+        "value": "grch38_align_2"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d61",
+        "value": "ALIGN(T5_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_2)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 36,
+    "component": "index_germline_bam",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d61",
+        "value": "ALIGN(T5_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_2)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d62",
+        "value": "ALIGN(T5_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_2)|indexed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 37,
+    "component": "call_germline_variants",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d62",
+        "value": "ALIGN(T5_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_2)|indexed"
+      },
+      {
+        "id": "d16",
+        "value": "grch38_var_2"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d63",
+        "value": "GERMVAR(ALIGN(T5_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_2)|indexed,grch38_var_2)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 38,
+    "component": "annotate_germline",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d63",
+        "value": "GERMVAR(ALIGN(T5_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_2)|indexed,grch38_var_2)"
+      },
+      {
+        "id": "d22",
+        "value": "vep_ref_2"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d64",
+        "value": "ANNOT(GERMVAR(ALIGN(T5_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_2)|indexed,grch38_var_2),vep_ref_2)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 39,
+    "component": "publish_germline",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d64",
+        "value": "ANNOT(GERMVAR(ALIGN(T5_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_2)|indexed,grch38_var_2),vep_ref_2)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d65",
+        "value": "ANNOT(GERMVAR(ALIGN(T5_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_2)|indexed,grch38_var_2),vep_ref_2)|published"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 40,
+    "component": "preprocess_reads",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d6",
+        "value": "T6_SOMATIC_FAIL.fastq"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d66",
+        "value": "T6_SOMATIC_FAIL.fastq|preprocessed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 41,
+    "component": "qc_route",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d66",
+        "value": "T6_SOMATIC_FAIL.fastq|preprocessed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d67",
+        "value": "T6_SOMATIC_FAIL.fastq|preprocessed"
+      }
+    ],
+    "details": {
+      "selected_output": "failed_reads"
+    }
+  },
+  {
+    "step": 42,
+    "component": "archive_failed_reads",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d67",
+        "value": "T6_SOMATIC_FAIL.fastq|preprocessed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d68",
+        "value": "T6_SOMATIC_FAIL.fastq|preprocessed|archived"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 43,
+    "component": "preprocess_reads",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d7",
+        "value": "T7_GERMLINE_PASS.fastq"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d69",
+        "value": "T7_GERMLINE_PASS.fastq|preprocessed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 44,
+    "component": "qc_route",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d69",
+        "value": "T7_GERMLINE_PASS.fastq|preprocessed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d70",
+        "value": "T7_GERMLINE_PASS.fastq|preprocessed"
+      }
+    ],
+    "details": {
+      "selected_output": "passed_reads"
+    }
+  },
+  {
+    "step": 45,
+    "component": "type_route",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d70",
+        "value": "T7_GERMLINE_PASS.fastq|preprocessed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d71",
+        "value": "T7_GERMLINE_PASS.fastq|preprocessed"
+      }
+    ],
+    "details": {
+      "selected_output": "germline_reads"
+    }
+  },
+  {
+    "step": 46,
+    "component": "normalize_germline",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d71",
+        "value": "T7_GERMLINE_PASS.fastq|preprocessed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d72",
+        "value": "T7_GERMLINE_PASS.fastq|preprocessed|norm"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 47,
+    "component": "align_germline",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d72",
+        "value": "T7_GERMLINE_PASS.fastq|preprocessed|norm"
+      },
+      {
+        "id": "d11",
+        "value": "grch38_align_3"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d73",
+        "value": "ALIGN(T7_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_3)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 48,
+    "component": "index_germline_bam",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d73",
+        "value": "ALIGN(T7_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_3)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d74",
+        "value": "ALIGN(T7_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_3)|indexed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 49,
+    "component": "call_germline_variants",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d74",
+        "value": "ALIGN(T7_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_3)|indexed"
+      },
+      {
+        "id": "d17",
+        "value": "grch38_var_3"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d75",
+        "value": "GERMVAR(ALIGN(T7_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_3)|indexed,grch38_var_3)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 50,
+    "component": "annotate_germline",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d75",
+        "value": "GERMVAR(ALIGN(T7_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_3)|indexed,grch38_var_3)"
+      },
+      {
+        "id": "d23",
+        "value": "vep_ref_3"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d76",
+        "value": "ANNOT(GERMVAR(ALIGN(T7_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_3)|indexed,grch38_var_3),vep_ref_3)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 51,
+    "component": "publish_germline",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d76",
+        "value": "ANNOT(GERMVAR(ALIGN(T7_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_3)|indexed,grch38_var_3),vep_ref_3)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d77",
+        "value": "ANNOT(GERMVAR(ALIGN(T7_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_3)|indexed,grch38_var_3),vep_ref_3)|published"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 52,
+    "component": "preprocess_reads",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d8",
+        "value": "T8_SOMATIC_PASS.fastq"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d78",
+        "value": "T8_SOMATIC_PASS.fastq|preprocessed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 53,
+    "component": "qc_route",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d78",
+        "value": "T8_SOMATIC_PASS.fastq|preprocessed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d79",
+        "value": "T8_SOMATIC_PASS.fastq|preprocessed"
+      }
+    ],
+    "details": {
+      "selected_output": "passed_reads"
+    }
+  },
+  {
+    "step": 54,
+    "component": "type_route",
+    "component_type": "branch",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d79",
+        "value": "T8_SOMATIC_PASS.fastq|preprocessed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d80",
+        "value": "T8_SOMATIC_PASS.fastq|preprocessed"
+      }
+    ],
+    "details": {
+      "selected_output": "somatic_reads"
+    }
+  },
+  {
+    "step": 55,
+    "component": "normalize_somatic",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d80",
+        "value": "T8_SOMATIC_PASS.fastq|preprocessed"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d81",
+        "value": "T8_SOMATIC_PASS.fastq|preprocessed|norm"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 56,
+    "component": "align_somatic",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d81",
+        "value": "T8_SOMATIC_PASS.fastq|preprocessed|norm"
+      },
+      {
+        "id": "d11",
+        "value": "grch38_align_3"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d82",
+        "value": "ALIGN(T8_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_3)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 57,
+    "component": "index_somatic_bam",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d82",
+        "value": "ALIGN(T8_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_3)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d83",
+        "value": "ALIGN(T8_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_3)|indexed"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 58,
+    "component": "call_somatic_variants",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d83",
+        "value": "ALIGN(T8_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_3)|indexed"
+      },
+      {
+        "id": "d17",
+        "value": "grch38_var_3"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d84",
+        "value": "SOMVAR(ALIGN(T8_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_3)|indexed,grch38_var_3)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 59,
+    "component": "annotate_somatic",
+    "component_type": "process",
+    "observable": true,
+    "inputs": [
+      {
+        "id": "d84",
+        "value": "SOMVAR(ALIGN(T8_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_3)|indexed,grch38_var_3)"
+      },
+      {
+        "id": "d23",
+        "value": "vep_ref_3"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d85",
+        "value": "ANNOT(SOMVAR(ALIGN(T8_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_3)|indexed,grch38_var_3),vep_ref_3)"
+      }
+    ],
+    "details": {}
+  },
+  {
+    "step": 60,
+    "component": "publish_somatic",
+    "component_type": "map",
+    "observable": false,
+    "inputs": [
+      {
+        "id": "d85",
+        "value": "ANNOT(SOMVAR(ALIGN(T8_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_3)|indexed,grch38_var_3),vep_ref_3)"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "d86",
+        "value": "ANNOT(SOMVAR(ALIGN(T8_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_3)|indexed,grch38_var_3),vep_ref_3)|published"
+      }
+    ],
+    "details": {}
+  }
+]

@@ -1,0 +1,220 @@
+{
+  "reads": [
+    {
+      "id": "d1",
+      "value": "C1_PASS.fastq"
+    },
+    {
+      "id": "d2",
+      "value": "C2_PASS.fastq"
+    },
+    {
+      "id": "d3",
+      "value": "C3_FAIL.fastq"
+    },
+    {
+      "id": "d4",
+      "value": "C4_PASS.fastq"
+    },
+    {
+      "id": "d5",
+      "value": "C5_PASS.fastq"
+    }
+  ],
+  "genome_index": [
+    {
+      "id": "d6",
+      "value": "mm10_idx_1"
+    },
+    {
+      "id": "d7",
+      "value": "mm10_idx_2"
+    },
+    {
+      "id": "d8",
+      "value": "mm10_idx_3"
+    },
+    {
+      "id": "d9",
+      "value": "mm10_idx_4"
+    }
+  ],
+  "peak_reference": [
+    {
+      "id": "d10",
+      "value": "peak_ref_1"
+    },
+    {
+      "id": "d11",
+      "value": "peak_ref_2"
+    },
+    {
+      "id": "d12",
+      "value": "peak_ref_3"
+    },
+    {
+      "id": "d13",
+      "value": "peak_ref_4"
+    }
+  ],
+  "trimmed_reads": [
+    {
+      "id": "d14",
+      "value": "C1_PASS.fastq|trimmed"
+    },
+    {
+      "id": "d22",
+      "value": "C2_PASS.fastq|trimmed"
+    },
+    {
+      "id": "d30",
+      "value": "C3_FAIL.fastq|trimmed"
+    },
+    {
+      "id": "d33",
+      "value": "C4_PASS.fastq|trimmed"
+    },
+    {
+      "id": "d41",
+      "value": "C5_PASS.fastq|trimmed"
+    }
+  ],
+  "passed_reads": [
+    {
+      "id": "d15",
+      "value": "C1_PASS.fastq|trimmed"
+    },
+    {
+      "id": "d23",
+      "value": "C2_PASS.fastq|trimmed"
+    },
+    {
+      "id": "d34",
+      "value": "C4_PASS.fastq|trimmed"
+    },
+    {
+      "id": "d42",
+      "value": "C5_PASS.fastq|trimmed"
+    }
+  ],
+  "failed_reads": [
+    {
+      "id": "d31",
+      "value": "C3_FAIL.fastq|trimmed"
+    }
+  ],
+  "dedup_reads": [
+    {
+      "id": "d16",
+      "value": "C1_PASS.fastq|trimmed|dedup"
+    },
+    {
+      "id": "d24",
+      "value": "C2_PASS.fastq|trimmed|dedup"
+    },
+    {
+      "id": "d35",
+      "value": "C4_PASS.fastq|trimmed|dedup"
+    },
+    {
+      "id": "d43",
+      "value": "C5_PASS.fastq|trimmed|dedup"
+    }
+  ],
+  "failed_qc_report": [
+    {
+      "id": "d32",
+      "value": "C3_FAIL.fastq|trimmed|archived"
+    }
+  ],
+  "aligned_bam": [
+    {
+      "id": "d17",
+      "value": "ALIGN(C1_PASS.fastq|trimmed|dedup,mm10_idx_1)"
+    },
+    {
+      "id": "d25",
+      "value": "ALIGN(C2_PASS.fastq|trimmed|dedup,mm10_idx_2)"
+    },
+    {
+      "id": "d36",
+      "value": "ALIGN(C4_PASS.fastq|trimmed|dedup,mm10_idx_3)"
+    },
+    {
+      "id": "d44",
+      "value": "ALIGN(C5_PASS.fastq|trimmed|dedup,mm10_idx_4)"
+    }
+  ],
+  "sorted_bam": [
+    {
+      "id": "d18",
+      "value": "ALIGN(C1_PASS.fastq|trimmed|dedup,mm10_idx_1)|sorted"
+    },
+    {
+      "id": "d26",
+      "value": "ALIGN(C2_PASS.fastq|trimmed|dedup,mm10_idx_2)|sorted"
+    },
+    {
+      "id": "d37",
+      "value": "ALIGN(C4_PASS.fastq|trimmed|dedup,mm10_idx_3)|sorted"
+    },
+    {
+      "id": "d45",
+      "value": "ALIGN(C5_PASS.fastq|trimmed|dedup,mm10_idx_4)|sorted"
+    }
+  ],
+  "peak_calls": [
+    {
+      "id": "d19",
+      "value": "PEAKS(ALIGN(C1_PASS.fastq|trimmed|dedup,mm10_idx_1)|sorted,peak_ref_1)"
+    },
+    {
+      "id": "d27",
+      "value": "PEAKS(ALIGN(C2_PASS.fastq|trimmed|dedup,mm10_idx_2)|sorted,peak_ref_2)"
+    },
+    {
+      "id": "d38",
+      "value": "PEAKS(ALIGN(C4_PASS.fastq|trimmed|dedup,mm10_idx_3)|sorted,peak_ref_3)"
+    },
+    {
+      "id": "d46",
+      "value": "PEAKS(ALIGN(C5_PASS.fastq|trimmed|dedup,mm10_idx_4)|sorted,peak_ref_4)"
+    }
+  ],
+  "annotated_peaks": [
+    {
+      "id": "d20",
+      "value": "PEAKS(ALIGN(C1_PASS.fastq|trimmed|dedup,mm10_idx_1)|sorted,peak_ref_1)|annotated"
+    },
+    {
+      "id": "d28",
+      "value": "PEAKS(ALIGN(C2_PASS.fastq|trimmed|dedup,mm10_idx_2)|sorted,peak_ref_2)|annotated"
+    },
+    {
+      "id": "d39",
+      "value": "PEAKS(ALIGN(C4_PASS.fastq|trimmed|dedup,mm10_idx_3)|sorted,peak_ref_3)|annotated"
+    },
+    {
+      "id": "d47",
+      "value": "PEAKS(ALIGN(C5_PASS.fastq|trimmed|dedup,mm10_idx_4)|sorted,peak_ref_4)|annotated"
+    }
+  ],
+  "published_peaks": [
+    {
+      "id": "d21",
+      "value": "PEAKS(ALIGN(C1_PASS.fastq|trimmed|dedup,mm10_idx_1)|sorted,peak_ref_1)|annotated|published"
+    },
+    {
+      "id": "d29",
+      "value": "PEAKS(ALIGN(C2_PASS.fastq|trimmed|dedup,mm10_idx_2)|sorted,peak_ref_2)|annotated|published"
+    },
+    {
+      "id": "d40",
+      "value": "PEAKS(ALIGN(C4_PASS.fastq|trimmed|dedup,mm10_idx_3)|sorted,peak_ref_3)|annotated|published"
+    },
+    {
+      "id": "d48",
+      "value": "PEAKS(ALIGN(C5_PASS.fastq|trimmed|dedup,mm10_idx_4)|sorted,peak_ref_4)|annotated|published"
+    }
+  ]
+}

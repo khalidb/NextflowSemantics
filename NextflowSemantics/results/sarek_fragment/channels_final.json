@@ -1,0 +1,390 @@
+{
+  "reads": [
+    {
+      "id": "d1",
+      "value": "T1_GERMLINE_PASS.fastq"
+    },
+    {
+      "id": "d2",
+      "value": "T2_SOMATIC_PASS.fastq"
+    },
+    {
+      "id": "d3",
+      "value": "T3_GERMLINE_FAIL.fastq"
+    },
+    {
+      "id": "d4",
+      "value": "T4_SOMATIC_PASS.fastq"
+    },
+    {
+      "id": "d5",
+      "value": "T5_GERMLINE_PASS.fastq"
+    },
+    {
+      "id": "d6",
+      "value": "T6_SOMATIC_FAIL.fastq"
+    },
+    {
+      "id": "d7",
+      "value": "T7_GERMLINE_PASS.fastq"
+    },
+    {
+      "id": "d8",
+      "value": "T8_SOMATIC_PASS.fastq"
+    }
+  ],
+  "ref_align": [
+    {
+      "id": "d9",
+      "value": "grch38_align_1"
+    },
+    {
+      "id": "d10",
+      "value": "grch38_align_2"
+    },
+    {
+      "id": "d11",
+      "value": "grch38_align_3"
+    },
+    {
+      "id": "d12",
+      "value": "grch38_align_4"
+    },
+    {
+      "id": "d13",
+      "value": "grch38_align_5"
+    },
+    {
+      "id": "d14",
+      "value": "grch38_align_6"
+    }
+  ],
+  "ref_variant": [
+    {
+      "id": "d15",
+      "value": "grch38_var_1"
+    },
+    {
+      "id": "d16",
+      "value": "grch38_var_2"
+    },
+    {
+      "id": "d17",
+      "value": "grch38_var_3"
+    },
+    {
+      "id": "d18",
+      "value": "grch38_var_4"
+    },
+    {
+      "id": "d19",
+      "value": "grch38_var_5"
+    },
+    {
+      "id": "d20",
+      "value": "grch38_var_6"
+    }
+  ],
+  "ref_annot": [
+    {
+      "id": "d21",
+      "value": "vep_ref_1"
+    },
+    {
+      "id": "d22",
+      "value": "vep_ref_2"
+    },
+    {
+      "id": "d23",
+      "value": "vep_ref_3"
+    },
+    {
+      "id": "d24",
+      "value": "vep_ref_4"
+    },
+    {
+      "id": "d25",
+      "value": "vep_ref_5"
+    },
+    {
+      "id": "d26",
+      "value": "vep_ref_6"
+    }
+  ],
+  "preprocessed_reads": [
+    {
+      "id": "d27",
+      "value": "T1_GERMLINE_PASS.fastq|preprocessed"
+    },
+    {
+      "id": "d36",
+      "value": "T2_SOMATIC_PASS.fastq|preprocessed"
+    },
+    {
+      "id": "d45",
+      "value": "T3_GERMLINE_FAIL.fastq|preprocessed"
+    },
+    {
+      "id": "d48",
+      "value": "T4_SOMATIC_PASS.fastq|preprocessed"
+    },
+    {
+      "id": "d57",
+      "value": "T5_GERMLINE_PASS.fastq|preprocessed"
+    },
+    {
+      "id": "d66",
+      "value": "T6_SOMATIC_FAIL.fastq|preprocessed"
+    },
+    {
+      "id": "d69",
+      "value": "T7_GERMLINE_PASS.fastq|preprocessed"
+    },
+    {
+      "id": "d78",
+      "value": "T8_SOMATIC_PASS.fastq|preprocessed"
+    }
+  ],
+  "passed_reads": [
+    {
+      "id": "d28",
+      "value": "T1_GERMLINE_PASS.fastq|preprocessed"
+    },
+    {
+      "id": "d37",
+      "value": "T2_SOMATIC_PASS.fastq|preprocessed"
+    },
+    {
+      "id": "d49",
+      "value": "T4_SOMATIC_PASS.fastq|preprocessed"
+    },
+    {
+      "id": "d58",
+      "value": "T5_GERMLINE_PASS.fastq|preprocessed"
+    },
+    {
+      "id": "d70",
+      "value": "T7_GERMLINE_PASS.fastq|preprocessed"
+    },
+    {
+      "id": "d79",
+      "value": "T8_SOMATIC_PASS.fastq|preprocessed"
+    }
+  ],
+  "failed_reads": [
+    {
+      "id": "d46",
+      "value": "T3_GERMLINE_FAIL.fastq|preprocessed"
+    },
+    {
+      "id": "d67",
+      "value": "T6_SOMATIC_FAIL.fastq|preprocessed"
+    }
+  ],
+  "germline_reads": [
+    {
+      "id": "d29",
+      "value": "T1_GERMLINE_PASS.fastq|preprocessed"
+    },
+    {
+      "id": "d59",
+      "value": "T5_GERMLINE_PASS.fastq|preprocessed"
+    },
+    {
+      "id": "d71",
+      "value": "T7_GERMLINE_PASS.fastq|preprocessed"
+    }
+  ],
+  "somatic_reads": [
+    {
+      "id": "d38",
+      "value": "T2_SOMATIC_PASS.fastq|preprocessed"
+    },
+    {
+      "id": "d50",
+      "value": "T4_SOMATIC_PASS.fastq|preprocessed"
+    },
+    {
+      "id": "d80",
+      "value": "T8_SOMATIC_PASS.fastq|preprocessed"
+    }
+  ],
+  "failed_archive": [
+    {
+      "id": "d47",
+      "value": "T3_GERMLINE_FAIL.fastq|preprocessed|archived"
+    },
+    {
+      "id": "d68",
+      "value": "T6_SOMATIC_FAIL.fastq|preprocessed|archived"
+    }
+  ],
+  "norm_germline": [
+    {
+      "id": "d30",
+      "value": "T1_GERMLINE_PASS.fastq|preprocessed|norm"
+    },
+    {
+      "id": "d60",
+      "value": "T5_GERMLINE_PASS.fastq|preprocessed|norm"
+    },
+    {
+      "id": "d72",
+      "value": "T7_GERMLINE_PASS.fastq|preprocessed|norm"
+    }
+  ],
+  "norm_somatic": [
+    {
+      "id": "d39",
+      "value": "T2_SOMATIC_PASS.fastq|preprocessed|norm"
+    },
+    {
+      "id": "d51",
+      "value": "T4_SOMATIC_PASS.fastq|preprocessed|norm"
+    },
+    {
+      "id": "d81",
+      "value": "T8_SOMATIC_PASS.fastq|preprocessed|norm"
+    }
+  ],
+  "bam_germline": [
+    {
+      "id": "d31",
+      "value": "ALIGN(T1_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_1)"
+    },
+    {
+      "id": "d61",
+      "value": "ALIGN(T5_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_2)"
+    },
+    {
+      "id": "d73",
+      "value": "ALIGN(T7_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_3)"
+    }
+  ],
+  "bam_somatic": [
+    {
+      "id": "d40",
+      "value": "ALIGN(T2_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_1)"
+    },
+    {
+      "id": "d52",
+      "value": "ALIGN(T4_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_2)"
+    },
+    {
+      "id": "d82",
+      "value": "ALIGN(T8_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_3)"
+    }
+  ],
+  "bam_germline_indexed": [
+    {
+      "id": "d32",
+      "value": "ALIGN(T1_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_1)|indexed"
+    },
+    {
+      "id": "d62",
+      "value": "ALIGN(T5_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_2)|indexed"
+    },
+    {
+      "id": "d74",
+      "value": "ALIGN(T7_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_3)|indexed"
+    }
+  ],
+  "bam_somatic_indexed": [
+    {
+      "id": "d41",
+      "value": "ALIGN(T2_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_1)|indexed"
+    },
+    {
+      "id": "d53",
+      "value": "ALIGN(T4_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_2)|indexed"
+    },
+    {
+      "id": "d83",
+      "value": "ALIGN(T8_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_3)|indexed"
+    }
+  ],
+  "germline_vcf": [
+    {
+      "id": "d33",
+      "value": "GERMVAR(ALIGN(T1_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_1)|indexed,grch38_var_1)"
+    },
+    {
+      "id": "d63",
+      "value": "GERMVAR(ALIGN(T5_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_2)|indexed,grch38_var_2)"
+    },
+    {
+      "id": "d75",
+      "value": "GERMVAR(ALIGN(T7_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_3)|indexed,grch38_var_3)"
+    }
+  ],
+  "somatic_vcf": [
+    {
+      "id": "d42",
+      "value": "SOMVAR(ALIGN(T2_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_1)|indexed,grch38_var_1)"
+    },
+    {
+      "id": "d54",
+      "value": "SOMVAR(ALIGN(T4_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_2)|indexed,grch38_var_2)"
+    },
+    {
+      "id": "d84",
+      "value": "SOMVAR(ALIGN(T8_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_3)|indexed,grch38_var_3)"
+    }
+  ],
+  "annotated_germline": [
+    {
+      "id": "d34",
+      "value": "ANNOT(GERMVAR(ALIGN(T1_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_1)|indexed,grch38_var_1),vep_ref_1)"
+    },
+    {
+      "id": "d64",
+      "value": "ANNOT(GERMVAR(ALIGN(T5_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_2)|indexed,grch38_var_2),vep_ref_2)"
+    },
+    {
+      "id": "d76",
+      "value": "ANNOT(GERMVAR(ALIGN(T7_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_3)|indexed,grch38_var_3),vep_ref_3)"
+    }
+  ],
+  "annotated_somatic": [
+    {
+      "id": "d43",
+      "value": "ANNOT(SOMVAR(ALIGN(T2_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_1)|indexed,grch38_var_1),vep_ref_1)"
+    },
+    {
+      "id": "d55",
+      "value": "ANNOT(SOMVAR(ALIGN(T4_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_2)|indexed,grch38_var_2),vep_ref_2)"
+    },
+    {
+      "id": "d85",
+      "value": "ANNOT(SOMVAR(ALIGN(T8_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_3)|indexed,grch38_var_3),vep_ref_3)"
+    }
+  ],
+  "published_germline": [
+    {
+      "id": "d35",
+      "value": "ANNOT(GERMVAR(ALIGN(T1_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_1)|indexed,grch38_var_1),vep_ref_1)|published"
+    },
+    {
+      "id": "d65",
+      "value": "ANNOT(GERMVAR(ALIGN(T5_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_2)|indexed,grch38_var_2),vep_ref_2)|published"
+    },
+    {
+      "id": "d77",
+      "value": "ANNOT(GERMVAR(ALIGN(T7_GERMLINE_PASS.fastq|preprocessed|norm,grch38_align_3)|indexed,grch38_var_3),vep_ref_3)|published"
+    }
+  ],
+  "published_somatic": [
+    {
+      "id": "d44",
+      "value": "ANNOT(SOMVAR(ALIGN(T2_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_1)|indexed,grch38_var_1),vep_ref_1)|published"
+    },
+    {
+      "id": "d56",
+      "value": "ANNOT(SOMVAR(ALIGN(T4_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_2)|indexed,grch38_var_2),vep_ref_2)|published"
+    },
+    {
+      "id": "d86",
+      "value": "ANNOT(SOMVAR(ALIGN(T8_SOMATIC_PASS.fastq|preprocessed|norm,grch38_align_3)|indexed,grch38_var_3),vep_ref_3)|published"
+    }
+  ]
+}

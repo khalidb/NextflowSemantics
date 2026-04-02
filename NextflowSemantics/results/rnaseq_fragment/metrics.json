@@ -1,0 +1,18 @@
+{
+  "workflow": "RNA-seq representative fragment",
+  "semantic_edges": 50,
+  "observed_edges": 26,
+  "missing_edges": 24,
+  "missing_dependency_ratio": 0.48,
+  "missing_edges_by_component": {
+    "collect_quant": 4,
+    "index_bam": 4,
+    "normalize_hq": 4,
+    "route_by_quality": 6,
+    "trim_reads": 6
+  },
+  "missing_edges_by_component_type": {
+    "branch": 6,
+    "map": 18
+  }
+}

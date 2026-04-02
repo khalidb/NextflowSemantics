@@ -1,0 +1,100 @@
+{
+  "name": "ChIP-seq representative fragment",
+  "inputs": {
+    "reads": [
+      "C1_PASS.fastq",
+      "C2_PASS.fastq",
+      "C3_FAIL.fastq",
+      "C4_PASS.fastq",
+      "C5_PASS.fastq"
+    ],
+    "genome_index": [
+      "mm10_idx_1",
+      "mm10_idx_2",
+      "mm10_idx_3",
+      "mm10_idx_4"
+    ],
+    "peak_reference": [
+      "peak_ref_1",
+      "peak_ref_2",
+      "peak_ref_3",
+      "peak_ref_4"
+    ]
+  },
+  "components": [
+    {
+      "name": "trim_adapters",
+      "type": "map",
+      "observable": false,
+      "inputs": ["reads"],
+      "outputs": ["trimmed_reads"],
+      "output_templates": ["{0}|trimmed"]
+    },
+    {
+      "name": "route_by_qc",
+      "type": "branch",
+      "observable": false,
+      "input": "trimmed_reads",
+      "routes": [
+        {"output": "passed_reads", "condition": {"kind": "contains", "text": "PASS"}}
+      ],
+      "default_output": "failed_reads"
+    },
+    {
+      "name": "deduplicate_reads",
+      "type": "map",
+      "observable": false,
+      "inputs": ["passed_reads"],
+      "outputs": ["dedup_reads"],
+      "output_templates": ["{0}|dedup"]
+    },
+    {
+      "name": "archive_failed_qc",
+      "type": "process",
+      "observable": true,
+      "inputs": ["failed_reads"],
+      "outputs": ["failed_qc_report"],
+      "output_templates": ["{0}|archived"]
+    },
+    {
+      "name": "align_reads",
+      "type": "process",
+      "observable": true,
+      "inputs": ["dedup_reads", "genome_index"],
+      "outputs": ["aligned_bam"],
+      "output_templates": ["ALIGN({0},{1})"]
+    },
+    {
+      "name": "sort_bam",
+      "type": "map",
+      "observable": false,
+      "inputs": ["aligned_bam"],
+      "outputs": ["sorted_bam"],
+      "output_templates": ["{0}|sorted"]
+    },
+    {
+      "name": "call_peaks",
+      "type": "process",
+      "observable": true,
+      "inputs": ["sorted_bam", "peak_reference"],
+      "outputs": ["peak_calls"],
+      "output_templates": ["PEAKS({0},{1})"]
+    },
+    {
+      "name": "annotate_peaks",
+      "type": "map",
+      "observable": false,
+      "inputs": ["peak_calls"],
+      "outputs": ["annotated_peaks"],
+      "output_templates": ["{0}|annotated"]
+    },
+    {
+      "name": "publish_peaks",
+      "type": "process",
+      "observable": true,
+      "inputs": ["annotated_peaks"],
+      "outputs": ["published_peaks"],
+      "output_templates": ["{0}|published"]
+    }
+  ]
+}

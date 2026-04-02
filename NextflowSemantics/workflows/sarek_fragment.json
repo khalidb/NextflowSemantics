@@ -1,0 +1,173 @@
+{
+  "name": "Sarek representative fragment",
+  "inputs": {
+    "reads": [
+      "T1_GERMLINE_PASS.fastq",
+      "T2_SOMATIC_PASS.fastq",
+      "T3_GERMLINE_FAIL.fastq",
+      "T4_SOMATIC_PASS.fastq",
+      "T5_GERMLINE_PASS.fastq",
+      "T6_SOMATIC_FAIL.fastq",
+      "T7_GERMLINE_PASS.fastq",
+      "T8_SOMATIC_PASS.fastq"
+    ],
+    "ref_align": [
+      "grch38_align_1",
+      "grch38_align_2",
+      "grch38_align_3",
+      "grch38_align_4",
+      "grch38_align_5",
+      "grch38_align_6"
+    ],
+    "ref_variant": [
+      "grch38_var_1",
+      "grch38_var_2",
+      "grch38_var_3",
+      "grch38_var_4",
+      "grch38_var_5",
+      "grch38_var_6"
+    ],
+    "ref_annot": [
+      "vep_ref_1",
+      "vep_ref_2",
+      "vep_ref_3",
+      "vep_ref_4",
+      "vep_ref_5",
+      "vep_ref_6"
+    ]
+  },
+  "components": [
+    {
+      "name": "preprocess_reads",
+      "type": "map",
+      "observable": false,
+      "inputs": ["reads"],
+      "outputs": ["preprocessed_reads"],
+      "output_templates": ["{0}|preprocessed"]
+    },
+    {
+      "name": "qc_route",
+      "type": "branch",
+      "observable": false,
+      "input": "preprocessed_reads",
+      "routes": [
+        {"output": "passed_reads", "condition": {"kind": "contains", "text": "PASS"}}
+      ],
+      "default_output": "failed_reads"
+    },
+    {
+      "name": "type_route",
+      "type": "branch",
+      "observable": false,
+      "input": "passed_reads",
+      "routes": [
+        {"output": "germline_reads", "condition": {"kind": "contains", "text": "GERMLINE"}}
+      ],
+      "default_output": "somatic_reads"
+    },
+    {
+      "name": "archive_failed_reads",
+      "type": "process",
+      "observable": true,
+      "inputs": ["failed_reads"],
+      "outputs": ["failed_archive"],
+      "output_templates": ["{0}|archived"]
+    },
+    {
+      "name": "normalize_germline",
+      "type": "map",
+      "observable": false,
+      "inputs": ["germline_reads"],
+      "outputs": ["norm_germline"],
+      "output_templates": ["{0}|norm"]
+    },
+    {
+      "name": "normalize_somatic",
+      "type": "map",
+      "observable": false,
+      "inputs": ["somatic_reads"],
+      "outputs": ["norm_somatic"],
+      "output_templates": ["{0}|norm"]
+    },
+    {
+      "name": "align_germline",
+      "type": "process",
+      "observable": true,
+      "inputs": ["norm_germline", "ref_align"],
+      "outputs": ["bam_germline"],
+      "output_templates": ["ALIGN({0},{1})"]
+    },
+    {
+      "name": "align_somatic",
+      "type": "process",
+      "observable": true,
+      "inputs": ["norm_somatic", "ref_align"],
+      "outputs": ["bam_somatic"],
+      "output_templates": ["ALIGN({0},{1})"]
+    },
+    {
+      "name": "index_germline_bam",
+      "type": "map",
+      "observable": false,
+      "inputs": ["bam_germline"],
+      "outputs": ["bam_germline_indexed"],
+      "output_templates": ["{0}|indexed"]
+    },
+    {
+      "name": "index_somatic_bam",
+      "type": "map",
+      "observable": false,
+      "inputs": ["bam_somatic"],
+      "outputs": ["bam_somatic_indexed"],
+      "output_templates": ["{0}|indexed"]
+    },
+    {
+      "name": "call_germline_variants",
+      "type": "process",
+      "observable": true,
+      "inputs": ["bam_germline_indexed", "ref_variant"],
+      "outputs": ["germline_vcf"],
+      "output_templates": ["GERMVAR({0},{1})"]
+    },
+    {
+      "name": "call_somatic_variants",
+      "type": "process",
+      "observable": true,
+      "inputs": ["bam_somatic_indexed", "ref_variant"],
+      "outputs": ["somatic_vcf"],
+      "output_templates": ["SOMVAR({0},{1})"]
+    },
+    {
+      "name": "annotate_germline",
+      "type": "process",
+      "observable": true,
+      "inputs": ["germline_vcf", "ref_annot"],
+      "outputs": ["annotated_germline"],
+      "output_templates": ["ANNOT({0},{1})"]
+    },
+    {
+      "name": "annotate_somatic",
+      "type": "process",
+      "observable": true,
+      "inputs": ["somatic_vcf", "ref_annot"],
+      "outputs": ["annotated_somatic"],
+      "output_templates": ["ANNOT({0},{1})"]
+    },
+    {
+      "name": "publish_germline",
+      "type": "map",
+      "observable": false,
+      "inputs": ["annotated_germline"],
+      "outputs": ["published_germline"],
+      "output_templates": ["{0}|published"]
+    },
+    {
+      "name": "publish_somatic",
+      "type": "map",
+      "observable": false,
+      "inputs": ["annotated_somatic"],
+      "outputs": ["published_somatic"],
+      "output_templates": ["{0}|published"]
+    }
+  ]
+}
